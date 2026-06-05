@@ -1,0 +1,25 @@
+{
+  "name": "saucedemo-cypress-project",
+  "version": "1.0.0",
+  "description": "Cypress Framework",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --reporter cypress-mochawesome-reporter",
+    "cy:run:ui": "cypress run --spec 'cypress/e2e/ui_network.cy.js' --reporter cypress-mochawesome-reporter",
+    "cy:run:api": "cypress run --spec 'cypress/e2e/api_reqres.cy.js' --reporter cypress-mochawesome-reporter",
+    "format": "prettier --write 'cypress/**/*.{js,json}' '*,js,json'",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [],
+  "author": "Bogdan Kudyma",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.16.0",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "dotenv": "^16.4.5",
+    "prettier": "^3.2.5"
+  }
+}

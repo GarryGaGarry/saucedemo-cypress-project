@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  cypress-tests:
+    build: .
+    image: cypress-senior-assignment
+    # Mount workspace to persist generated mochawesome reports and failure screenshots
+    volumes:
+      - .:/app
+    # Transparent passing of environmental variables into the container runtime
+    environment:
+      - CYPRESS_username=${CYPRESS_username}
+      - CYPRESS_password=${CYPRESS_password}
+      - CYPRESS_reqresApiKey=${CYPRESS_reqresApiKey}
